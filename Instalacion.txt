@@ -25,9 +25,9 @@ newgrp docker
 docker --version
 docker compose version
 
-git clone git@github.com:gocendra/AgenteSOC.git
+git clone https://github.com/gocendra/ArgentSOC.git
 
-cd agent-soc1.0/
+cd -soc1.0/
 
 ./deploy.sh --clean
 
@@ -46,22 +46,22 @@ Agregar los mail y crear los usuarios
 
 Agregar SMTP para el envió de mail, una vez agregado pide Autenticación en Dos Pasos (MFA) para los roles admin.
 
-Para instalar script instalar_ai_soc_agent.sh, este script crea ai_soc_agent.py  y .env-agent  y el servicio en el server a monioterar.
+Para instalar script instalar_ai_soc_.sh, este script crea ai_soc_.py  y .env-  y el servicio en el server a monioterar.
 
->_ nano instalar_ai_soc_agent.sh  (pegan el contenido que esta github)
+>_ nano instalar_ai_soc_.sh  (pegan el contenido que esta github)
 
->_ chmod +x instalar_ai_soc_agent.sh (permisos de ejecución)
+>_ chmod +x instalar_ai_soc_.sh (permisos de ejecución)
 
->_ ./instalar_ai_soc_agent.sh
+>_ ./instalar_ai_soc_.sh
 
-variables en .env-agent
+variables en .env-
 
 SOC_URL=https://soc.tudominio.com  (127.0.0.1:8000 desarrollo)
 SOC_API_KEY=key_asignada_en_el_panel
 USE_AI=False  (si queremos usar IA cambiar a true)
 OPENAI_API_KEY=(Key de OpenAI)
 
-Configurar que logs queremos monitorear de nuestro server en ai_soc_agent.py
+Configurar que logs queremos monitorear de nuestro server en ai_soc_.py
 
 POSSIBLE_LOGS = {
     "auth": "/var/log/auth.log",
@@ -74,7 +74,7 @@ POSSIBLE_LOGS = {
 }
 
 
-Una vez modificado reiniciar el servicio sudo systemctl restart ai_soc_agent.service 
+Una vez modificado reiniciar el servicio sudo systemctl restart ai_soc_.service 
 
 * Python 3.11 o superior
 
