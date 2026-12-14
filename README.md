@@ -1,4 +1,4 @@
-# AgentSOC - Intelligent SOC & Threat Intelligence Platform
+# ArgentSOC - Intelligent SOC & Threat Intelligence Platform
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI" />
 </p>
 
-**AgentSOC** es una plataforma integral de Centro de Operaciones de Seguridad (SOC) y monitoreo de infraestructura distribuida impulsada por Inteligencia Artificial. Diseñada para patrullar servidores en tiempo real, sanitizar logs sensibles, correlacionar anomalías de ciberseguridad, clasificar incidentes y enviar alertas automáticas e instantáneas a través de Telegram y correo electrónico.
+**ArgentSOC** es una plataforma integral de Centro de Operaciones de Seguridad (SOC) y monitoreo de infraestructura distribuida impulsada por Inteligencia Artificial. Diseñada para patrullar servidores en tiempo real, sanitizar logs sensibles, correlacionar anomalías de ciberseguridad, clasificar incidentes y enviar alertas automáticas e instantáneas a través de Telegram y correo electrónico.
 
 ---
 
@@ -23,7 +23,7 @@
   |  /var/log/* (auth, syslog, ufw, fail2ban, snort, nginx...)   |
   |                           │                                 |
   |                           ▼                                 |
-  |                 [ ai_soc_agent.py ]                         |
+  |                 [ ai_soc_.py ]                         |
   |         - Pre-filtrado por palabras clave                   |
   |         - Sanitización local de credenciales                |
   |         - Anti-Spam por Hash MD5 (24h)                      |
@@ -59,7 +59,7 @@
 
 ## Características Principales
 
-### 1. Agente Autónomo de Monitoreo (`ai_soc_agent.py`)
+### 1. e Autónomo de Monitoreo (`ai_soc_.py`)
 - **Patrullaje Asíncrono de Logs**: Monitorea en tiempo real archivos del sistema (`/var/log/auth.log`, `/var/log/syslog`, `/var/log/fail2ban.log`, `/var/log/ufw.log`, Snort IDS, Nginx y Apache).
 - **Sanitización y Ofuscación de Secretos (`sanitize_log_data`)**: Reemplaza automáticamente contraseñas, claves privadas (RSA/SSH), tokens Bearer, connection strings y hashes de Linux por marcas seguras (`[REDACTED]`) **antes** de enviarlos a la IA o a la base de datos central.
 - **Clasificación Dual (IA o Local)**:
@@ -67,7 +67,7 @@
   - **Modo Local (`USE_AI=False`)**: Motor de patrones heurísticos de alta velocidad sin consumo de tokens de API.
 - **Deduplicación Anti-Spam**: Genera huellas digitales (hash MD5 independiente de fechas y PIDs) con memoria de 24 horas para evitar saturar las notificaciones ante bucles de errores repetitivos.
 - **Telemetría y Heartbeat**: Reporta cada 15 segundos el estado de salud del nodo (porcentaje de CPU, Memoria RAM y almacenamiento en disco).
-- **Instalador Standalone (`instalar_ai_soc_agent.sh`)**: Script autoportante que crea entorno virtual, instala dependencias con `pip`, configura permisos estrictos (`chmod 600`) y registra el servicio Systemd para ejecución 24/7 con auto-reinicio.
+- **Instalador Standalone (`instalar_ai_soc_.sh`)**: Script autoportante que crea entorno virtual, instala dependencias con `pip`, configura permisos estrictos (`chmod 600`) y registra el servicio Systemd para ejecución 24/7 con auto-reinicio.
 
 ---
 
@@ -89,7 +89,7 @@
 - **Autenticación en Dos Factores (MFA)**: Reto obligatorio de verificación con código PIN de 6 dígitos enviado por correo para administradores u operadores.
 - **Protección contra Fuerza Bruta**: Bloqueo temporal automático tras intentos fallidos consecutivos de inicio de sesión con temporizador reactivo.
 - **Gestión Forense de Sesiones y Dispositivos**:
-  - Identificación de tipo de dispositivo (Desktop, Mobile, Tablet), sistema operativo y navegador mediante análisis de User-Agent.
+  - Identificación de tipo de dispositivo (Desktop, Mobile, Tablet), sistema operativo y navegador mediante análisis de User-.
   - Registro de dirección IP de conexión y geolocalización.
   - Distintivo visual en tiempo real para la sesión activa del operador.
   - Botón de pánico para revocar sesiones individuales o cerrar todas las demás sesiones remotas en un clic.
@@ -119,7 +119,7 @@
 
 | Capa | Tecnologías |
 | :--- | :--- |
-| **Agente Cliente** | Python 3.10+, `asyncio`, `aiofiles`, `psutil`, `requests`, `openai`, `python-dotenv` |
+| **e Cliente** | Python 3.10+, `asyncio`, `aiofiles`, `psutil`, `requests`, `openai`, `python-dotenv` |
 | **Backend SOC** | Python, Django 5.2, Django REST Framework, SimpleJWT, Gunicorn, MySQL 8.0 |
 | **Frontend Web** | React 18, Vite 6, Tailwind CSS, Lucide Icons, Recharts, Leaflet |
 | **Infraestructura** | Docker, Docker Compose, Nginx (Reverse Proxy & Static Server), Systemd |
@@ -139,7 +139,7 @@
 
 ---
 
-## 1. Instalación de AgentSOC (Instalar git y docker según el sistema linux que tengas)
+## 1. Instalación de SOC (Instalar git y docker según el sistema linux que tengas)
 
 Instalación Actualizar paquetes y instalar git en debian 12
 
@@ -171,9 +171,9 @@ newgrp docker
 docker --version
 docker compose version
 
-git clone https://github.com/gocendra/AgentSOC.git
+git clone https://github.com/gocendra/SOC.git
 
-cd AgentSOC/
+cd SOC/
 
 chmod +x deploy.sh
 
@@ -195,24 +195,24 @@ Agregar los mail y crear los usuarios
 Agregar SMTP para el envió de mail, una vez agregado pide Autenticación en Dos Pasos (MFA) para los roles admin.
 
 
-### 2. Despliegue del Agente de Monitoreo (En cada servidor a vigilar)
+### 2. Despliegue del e de Monitoreo (En cada servidor a vigilar)
 
-Para instalar script instalar_ai_soc_agent.sh, este script crea ai_soc_agent.py  y .env-agent  y el servicio en el server a monioterar.
+Para instalar script instalar_ai_soc_.sh, este script crea ai_soc_.py  y .env-  y el servicio en el server a monioterar.
 
->_ nano instalar_ai_soc_agent.sh  (pegan el contenido que esta github)
+>_ nano instalar_ai_soc_.sh  (pegan el contenido que esta github)
 
->_ chmod +x instalar_ai_soc_agent.sh (permisos de ejecución)
+>_ chmod +x instalar_ai_soc_.sh (permisos de ejecución)
 
->_ ./instalar_ai_soc_agent.sh
+>_ ./instalar_ai_soc_.sh
 
-variables en .env-agent
+variables en .env-
 
 SOC_URL=https://soc.tudominio.com  (127.0.0.1:8000 desarrollo)
 SOC_API_KEY=key_asignada_en_el_panel
 USE_AI=False  (si queremos usar IA cambiar a true)
 OPENAI_API_KEY=(Key de OpenAI)
 
-Configurar que logs queremos monitorear de nuestro server en ai_soc_agent.py
+Configurar que logs queremos monitorear de nuestro server en ai_soc_.py
 
 POSSIBLE_LOGS = {
     "auth": "/var/log/auth.log",
@@ -225,20 +225,20 @@ POSSIBLE_LOGS = {
 }
 
 
-Una vez modificado reiniciar el servicio sudo systemctl restart ai_soc_agent.service 
+Una vez modificado reiniciar el servicio sudo systemctl restart ai_soc_.service 
 
 
 ## Consideraciones de Seguridad y Buenas Prácticas
 
-- **Principio de Mínimo Privilegio**: Las claves API de cada agente solo tienen permiso para ingresar logs y reportar heartbeat; no pueden leer información de otros servidores.
-- **Protección de Secretos**: Los archivos `.env` y `.env-agent` deben mantenerse siempre con permisos `chmod 600` (`-rw-------`) y nunca comitearse a repositorios públicos.
+- **Principio de Mínimo Privilegio**: Las claves API de cada e solo tienen permiso para ingresar logs y reportar heartbeat; no pueden leer información de otros servidores.
+- **Protección de Secretos**: Los archivos `.env` y `.env-` deben mantenerse siempre con permisos `chmod 600` (`-rw-------`) y nunca comitearse a repositorios públicos.
 - **Comunicaciones Cifradas**: Se recomienda encarecidamente utilizar HTTPS con certificados SSL/TLS válidos (Let's Encrypt o Cloudflare) para el endpoint central del SOC.
 
 ## Requisitos del Sistema
 
 A continuación se detallan los requisitos de hardware y software necesarios para el despliegue, dependiendo de la escala de la implementación:
 
-| Recurso | Requisito Mínimo (Pruebas / 1 a 5 agentes) | Recomendado para Producción (10 a 50 agentes) | Empresa / Alto Tráfico (+100 agentes) |
+| Recurso | Requisito Mínimo (Pruebas / 1 a 5 es) | Recomendado para Producción (10 a 50 es) | Empresa / Alto Tráfico (+100 es) |
 | :--- | :--- | :--- | :--- |
 | **Procesador (CPU)** | 2 vCPU / Cores | 2 a 4 vCPU | 4 a 8 vCPU |
 | **Memoria RAM** | 2 GB (con Swap activo) | 4 GB | 8 GB o más |
